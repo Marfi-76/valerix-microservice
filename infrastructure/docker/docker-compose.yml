@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: orderpass
       POSTGRES_DB: orderdb
     ports:
-      - "5432:5432"
+      - "5434:5432"
     volumes:
       - order-db-data:/var/lib/postgresql/data
       - ../../scripts/init-order-db.sql:/docker-entrypoint-initdb.d/init.sql
@@ -48,7 +48,7 @@ services:
     image: redis:7-alpine
     container_name: valerix-redis
     ports:
-      - "6379:6379"
+      - "6380:6379"
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]
       interval: 10s
@@ -62,8 +62,8 @@ services:
     image: rabbitmq:3-management-alpine
     container_name: valerix-rabbitmq
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "5673:5672"
+      - "15673:15672"
     environment:
       RABBITMQ_DEFAULT_USER: valerix
       RABBITMQ_DEFAULT_PASS: valerixpass

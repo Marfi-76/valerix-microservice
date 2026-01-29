@@ -77,3 +77,6 @@ grafana-data/
 .cache/
 .terraform/
 *.pid
+
+# Infrastructure
+infrastructure/docker/docker-compose
